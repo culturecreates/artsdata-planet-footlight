@@ -1,4 +1,4 @@
-name: orchestras-canada
+name: Export orchestras-canada
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ jobs:
   call-export-workflow:
     uses: ./.github/workflows/export-cms-entitiesv2.yml
     with:
-      calendar_id: orchestras-canada
+      calendar_id: ${{ vars.ORCHESTRAS_CANADA_CALENDAR_ID }}
       login_email: ${{ vars.CMS_LOGIN_EMAIL }}
     secrets:
       PUBLISHER_URI_GREGORY: ${{ secrets.PUBLISHER_URI_GREGORY }}
